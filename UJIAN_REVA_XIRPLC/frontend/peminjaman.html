@@ -1,0 +1,567 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kelola Peminjaman</title>
+
+    <link href="./dist/output.css" rel="stylesheet">
+</head>
+
+<body class="m-0 font-sans text-gray-800">
+
+    <!-- HEADER -->
+    <header class="bg-pink-300 p-[18px] text-[22px] font-bold text-white">
+        Peminjaman Alat
+    </header>
+
+    <!-- LAYOUT -->
+    <div class="flex min-h-[calc(100vh-58px)] flex-col sm:flex-row">
+
+        <!-- SIDEBAR -->
+        <aside class="w-full shrink-0 border-r border-gray-300 bg-gray-100 sm:w-[200px]">
+            <nav>
+                <a href="alat.html"
+                   class="block p-4 text-gray-800 no-underline hover:bg-pink-100">
+                    ALAT
+                </a>
+
+                <a href="kategori_alat.html"
+                   class="block p-4 text-gray-800 no-underline hover:bg-pink-100">
+                    KATEGORI ALAT
+                </a>
+
+                <a href="Peminjaman.html"
+                   class="block bg-pink-100 p-4 font-bold text-gray-800 no-underline">
+                    PEMINJAMAN
+                </a>
+            </nav>
+        </aside>
+
+        <!-- KONTEN -->
+        <main class="min-w-0 flex-1 p-3 sm:p-6">
+
+            <h1 class="mb-5 text-[22px] font-bold sm:text-[28px]">
+                Kelola Peminjaman
+            </h1>
+
+            <button
+                class="mb-4 cursor-pointer rounded-md bg-pink-300 px-4 py-2 text-white hover:bg-pink-400"
+                onclick="bukaModal()">
+                Tambah Peminjaman
+            </button>
+
+            <!-- TABEL -->
+            <div class="overflow-x-auto">
+                <table class="w-full border-collapse text-sm sm:text-base">
+                    <thead>
+                        <tr class="bg-pink-300 text-white text-center">
+                            <th class="border border-gray-300 p-2">No</th>
+                            <th class="border border-gray-300 p-2">Nama Peminjam</th>
+                            <th class="border border-gray-300 p-2">Nama Alat</th>
+                            <th class="border border-gray-300 p-2">Kelas</th>
+                            <th class="border border-gray-300 p-2">Tanggal Pinjam</th>
+                            <th class="border border-gray-300 p-2">Tanggal Kembali</th>
+                            <th class="border border-gray-300 p-2">Jumlah</th>
+                            <th class="border border-gray-300 p-2">Status</th>
+                            <th class="border border-gray-300 p-2">Aksi</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tabelPeminjaman"></tbody>
+                </table>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- MODAL -->
+    <div id="modal"
+         class="fixed inset-0 z-50 hidden items-center justify-center bg-black/30 p-4">
+
+        <div class="w-full max-w-[500px] border border-gray-300 bg-white shadow-lg">
+
+            <div class="bg-pink-300 p-4 text-white">
+                <h2 id="judulModal" class="text-xl font-bold">Tambah Peminjaman</h2>
+                <p id="deskripsiModal" class="mt-1 text-sm">
+                    Tambahkan data peminjaman alat
+                </p>
+            </div>
+
+            <!-- FORM -->
+            <div class="max-h-[75vh] overflow-y-auto p-5">
+
+                <div class="mb-4">
+                    <label class="mb-1 block font-medium">Nama Peminjam:</label>
+                    <input
+                        id="namaPeminjam"
+                        type="text"
+                        placeholder="Nama peminjam"
+                        class="w-full rounded border border-gray-300 p-2 outline-none focus:border-pink-400 focus:ring-1 focus:ring-pink-300">
+                </div>
+
+                <div class="mb-4">
+                    <label class="mb-1 block font-medium">Nama Alat:</label>
+                    <select
+                        id="namaAlat"
+                        class="w-full rounded border border-gray-300 bg-white p-2 outline-none focus:border-pink-400 focus:ring-1 focus:ring-pink-300">
+
+                        <option value="">Pilih Nama Alat</option>
+
+                    </select>
+                </div>
+
+                <div class="mb-4">
+                    <label class="mb-1 block font-medium">Kelas:</label>
+                    <input
+                        id="kelas"
+                        type="text"
+                        placeholder="Contoh: XI RPL C"
+                        class="w-full rounded border border-gray-300 p-2 outline-none focus:border-pink-400 focus:ring-1 focus:ring-pink-300">
+                </div>
+
+                <div class="mb-4">
+                    <label class="mb-1 block font-medium">Tanggal Pinjam:</label>
+                    <input
+                        id="tanggalPinjam"
+                        type="text"
+                        placeholder="DD-MM-YYYY"
+                        maxlength="10"
+                        class="w-full rounded border border-gray-300 p-2 outline-none focus:border-pink-400 focus:ring-1 focus:ring-pink-300">
+                </div>
+
+                <div class="mb-4">
+                    <label class="mb-1 block font-medium">Tanggal Kembali:</label>
+                    <input
+                        id="tanggalKembali"
+                        type="text"
+                        placeholder="DD-MM-YYYY"
+                        maxlength="10"
+                        class="w-full rounded border border-gray-300 p-2 outline-none focus:border-pink-400 focus:ring-1 focus:ring-pink-300">
+                </div>
+
+                <div class="mb-4">
+                    <label class="mb-1 block font-medium">Jumlah:</label>
+                    <input
+                        id="jumlah"
+                        type="number"
+                        min="1"
+                        placeholder="Jumlah alat"
+                        class="w-full rounded border border-gray-300 p-2 outline-none focus:border-pink-400 focus:ring-1 focus:ring-pink-300">
+                </div>
+
+                <div class="mb-4">
+                    <label class="mb-1 block font-medium">Status:</label>
+                    <select
+                        id="status"
+                        class="w-full rounded border border-gray-300 bg-white p-2 outline-none focus:border-pink-400 focus:ring-1 focus:ring-pink-300">
+
+                        <option value="Dipinjam">Dipinjam</option>
+                        <option value="Terlambat">Terlambat</option>
+                        <option value="Dikembalikan">Dikembalikan</option>
+
+                    </select>
+                </div>
+
+                <!-- TOMBOL -->
+                <div class="flex justify-end gap-2">
+
+                    <button
+                        onclick="tutupModal()"
+                        class="cursor-pointer rounded bg-gray-200 px-4 py-2 hover:bg-gray-300">
+                        Batal
+                    </button>
+
+                    <button
+                        onclick="simpanPeminjaman()"
+                        class="cursor-pointer rounded bg-pink-300 px-4 py-2 text-white hover:bg-pink-400">
+                        Simpan
+                    </button>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+
+        const API_ALAT = "http://localhost:3000/api/alat";
+        const API_PEMINJAMAN = "http://localhost:3000/api/peminjaman";
+
+        let data = [];
+        let daftarAlat = [];
+        let idEdit = null;
+
+        const modal = document.getElementById("modal");
+
+        // MENGAMBIL DATA ALAT DAN PEMINJAMAN
+        async function ambilData() {
+            try {
+                const responseAlat = await fetch(API_ALAT);
+                const responsePinjam = await fetch(API_PEMINJAMAN);
+
+                if (!responseAlat.ok || !responsePinjam.ok) {
+                    throw new Error("Gagal mengambil data");
+                }
+
+                daftarAlat = await responseAlat.json();
+                data = await responsePinjam.json();
+
+                tampilkan();
+                isiPilihanAlat();
+
+            } catch (error) {
+                console.log(error);
+                alert("Gagal mengambil data peminjaman!");
+            }
+        }
+
+        // MENGISI PILIHAN NAMA ALAT
+        function isiPilihanAlat() {
+            const pilihan = document.getElementById("namaAlat");
+
+            pilihan.innerHTML = '<option value="">Pilih Nama Alat</option>';
+
+            daftarAlat.forEach(alat => {
+                pilihan.innerHTML += `
+                    <option value="${alat.id_alat}">
+                        ${alat.nama_alat}
+                    </option>
+                `;
+            });
+        }
+
+        // FORMAT TANGGAL UNTUK DITAMPILKAN
+        function formatTanggal(tanggal) {
+            if (!tanggal) return "-";
+
+            const bagian = String(tanggal).slice(0, 10).split("-");
+
+            if (bagian.length !== 3) return tanggal;
+
+            return `${bagian[2]}-${bagian[1]}-${bagian[0]}`;
+        }
+
+        // MENAMPILKAN DATA PEMINJAMAN
+        function tampilkan() {
+            const tabel = document.getElementById("tabelPeminjaman");
+
+            tabel.innerHTML = data.map((x, i) => {
+                const alat = daftarAlat.find(
+                    a => Number(a.id_alat) === Number(x.id_alat)
+                );
+
+                const namaAlat = x.nama_alat || (alat ? alat.nama_alat : "-");
+
+                return `
+                    <tr class="text-center hover:bg-pink-50">
+
+                        <td class="border border-gray-300 bg-white p-2">
+                            ${i + 1}
+                        </td>
+
+                        <td class="border border-gray-300 bg-white p-2">
+                            ${x.nama_peminjam || "-"}
+                        </td>
+
+                        <td class="border border-gray-300 bg-white p-2">
+                            ${namaAlat}
+                        </td>
+
+                        <td class="border border-gray-300 bg-white p-2">
+                            ${x.kelas || "-"}
+                        </td>
+
+                        <td class="border border-gray-300 bg-white p-2">
+                            ${formatTanggal(x.tanggal_pinjam)}
+                        </td>
+
+                        <td class="border border-gray-300 bg-white p-2">
+                            ${formatTanggal(x.tanggal_kembali)}
+                        </td>
+
+                        <td class="border border-gray-300 bg-white p-2">
+                            ${x.jumlah}
+                        </td>
+
+                        <td class="border border-gray-300 bg-white p-2">
+                            ${x.status || "-"}
+                        </td>
+
+                        <td style="border: 1px solid #d1d5db; padding: 8px; text-align: center; white-space: nowrap;">
+
+                            <button
+                                type="button"
+                                onclick="editPeminjaman(${x.id_peminjaman})"
+                                style="background-color: #ec4899; color: white; padding: 6px 12px; border: none; border-radius: 5px; cursor: pointer; margin: 2px;">
+                                Edit
+                            </button>
+
+                            <button
+                                type="button"
+                                onclick="hapusPeminjaman(${x.id_peminjaman})"
+                                style="background-color: #ec4899; color: white; padding: 6px 12px; border: none; border-radius: 5px; cursor: pointer; margin: 2px;">
+                                Hapus
+                            </button>
+
+                        </td>
+
+                    </tr>
+                `;
+            }).join("");
+        }
+
+        // MEMBUKA MODAL TAMBAH
+        function bukaModal() {
+            idEdit = null;
+
+            document.getElementById("judulModal").textContent = "Tambah Peminjaman";
+            document.getElementById("deskripsiModal").textContent =
+                "Tambahkan data peminjaman alat";
+
+            kosongkanForm();
+
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        // MEMBUKA MODAL EDIT
+        function editPeminjaman(id) {
+            const pinjaman = data.find(
+                x => Number(x.id_peminjaman) === Number(id)
+            );
+
+            if (!pinjaman) {
+                return alert("Data peminjaman tidak ditemukan!");
+            }
+
+            idEdit = id;
+
+            document.getElementById("judulModal").textContent = "Edit Peminjaman";
+            document.getElementById("deskripsiModal").textContent =
+                "Ubah data peminjaman alat";
+
+            document.getElementById("namaPeminjam").value =
+                pinjaman.nama_peminjam || "";
+
+            document.getElementById("namaAlat").value =
+                pinjaman.id_alat || "";
+
+            document.getElementById("kelas").value =
+                pinjaman.kelas || "";
+
+            document.getElementById("tanggalPinjam").value =
+                formatTanggal(pinjaman.tanggal_pinjam);
+
+            document.getElementById("tanggalKembali").value =
+                formatTanggal(pinjaman.tanggal_kembali);
+
+            document.getElementById("jumlah").value =
+                pinjaman.jumlah || "";
+
+            document.getElementById("status").value =
+                pinjaman.status || "Dipinjam";
+
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        // MENUTUP MODAL
+        function tutupModal() {
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+
+            idEdit = null;
+            kosongkanForm();
+        }
+
+        // MENGOSONGKAN FORM
+        function kosongkanForm() {
+            document.getElementById("namaPeminjam").value = "";
+            document.getElementById("namaAlat").value = "";
+            document.getElementById("kelas").value = "";
+            document.getElementById("tanggalPinjam").value = "";
+            document.getElementById("tanggalKembali").value = "";
+            document.getElementById("jumlah").value = "";
+            document.getElementById("status").value = "Dipinjam";
+        }
+
+        // MENGUBAH TANGGAL DD-MM-YYYY MENJADI YYYY-MM-DD
+        function ubahTanggal(tanggal) {
+            const bagian = tanggal.split("-");
+
+            if (bagian.length !== 3) {
+                return null;
+            }
+
+            const [hari, bulan, tahun] = bagian;
+
+            if (
+                !/^\d{2}$/.test(hari) ||
+                !/^\d{2}$/.test(bulan) ||
+                !/^\d{4}$/.test(tahun)
+            ) {
+                return null;
+            }
+
+            const tanggalBaru = `${tahun}-${bulan}-${hari}`;
+            const cekTanggal = new Date(tanggalBaru + "T00:00:00");
+
+            if (
+                cekTanggal.getFullYear() != Number(tahun) ||
+                cekTanggal.getMonth() + 1 != Number(bulan) ||
+                cekTanggal.getDate() != Number(hari)
+            ) {
+                return null;
+            }
+
+            return tanggalBaru;
+        }
+
+        // MENYIMPAN DAN MEMPERBARUI PEMINJAMAN
+        async function simpanPeminjaman() {
+            const nama = document.getElementById("namaPeminjam").value.trim();
+            const alat = document.getElementById("namaAlat").value;
+            const kelas = document.getElementById("kelas").value.trim();
+            const pinjam = document.getElementById("tanggalPinjam").value.trim();
+            const kembali = document.getElementById("tanggalKembali").value.trim();
+            const jumlah = document.getElementById("jumlah").value;
+            const status = document.getElementById("status").value;
+
+            if (!nama || !alat || !kelas || !pinjam || !jumlah) {
+                return alert("Semua data harus diisi!");
+            }
+
+            const tanggalPinjam = ubahTanggal(pinjam);
+            const tanggalKembali = ubahTanggal(kembali);
+
+            if (!tanggalPinjam) {
+                return alert("Format tanggal pinjam harus DD-MM-YYYY!");
+            }
+
+            if (kembali && !tanggalKembali) {
+                return alert("Format tanggal kembali harus DD-MM-YYYY!");
+            }
+
+            if (tanggalKembali && tanggalKembali < tanggalPinjam) {
+                return alert("Tanggal kembali tidak boleh sebelum tanggal pinjam!");
+            }           
+
+            if (!Number.isInteger(Number(jumlah)) || Number(jumlah) < 1) {
+                return alert("Jumlah harus lebih dari 0!");
+            }
+
+            const peminjaman = {
+                id_alat: Number(alat),
+                nama_peminjam: nama,
+                kelas: kelas,
+                tanggal_pinjam: tanggalPinjam,
+                tanggal_kembali: status === "Dipinjam" ? null : tanggalKembali,
+                jumlah: Number(jumlah),
+                status: status
+            };
+
+            try {
+                let response;
+
+                if (idEdit !== null) {
+                    response = await fetch(`${API_PEMINJAMAN}/${idEdit}`, {
+                        method: "PUT",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify(peminjaman)
+                    });
+                } else {
+                    response = await fetch(API_PEMINJAMAN, {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify(peminjaman)
+                    });
+                }
+
+                const hasil = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(
+                        hasil.message || "Gagal menyimpan data peminjaman"
+                    );
+                }
+
+                if (idEdit !== null) {
+                    alert("Data peminjaman berhasil diperbarui!");
+                } else {
+                    alert("Data peminjaman berhasil ditambahkan!");
+                }
+
+                tutupModal();
+                await ambilData();
+
+            } catch (error) {
+                console.log(error);
+                alert(error.message || "Gagal menyimpan peminjaman!");
+            }
+        }
+
+        // MENGHAPUS PEMINJAMAN
+        async function hapusPeminjaman(id) {
+            const yakin = confirm(
+                "Apakah kamu yakin ingin menghapus data peminjaman ini?"
+            );
+
+            if (!yakin) {
+                return;
+            }
+
+            try {
+                const response = await fetch(
+                    `${API_PEMINJAMAN}/${id}`,
+                    {
+                        method: "DELETE"
+                    }
+                );
+
+                const hasil = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(
+                        hasil.message || "Gagal menghapus peminjaman"
+                    );
+                }
+
+                alert("Data peminjaman berhasil dihapus!");
+
+                await ambilData();
+
+            } catch (error) {
+                console.log(error);
+                alert(error.message || "Gagal menghapus peminjaman!");
+            }
+        }
+
+        // MENUTUP MODAL KETIKA AREA LUAR DIKLIK
+        window.onclick = e => {
+            if (e.target === modal) {
+                tutupModal();
+            }
+        };
+
+        // MENUTUP MODAL DENGAN TOMBOL ESCAPE
+        document.addEventListener("keydown", e => {
+            if (e.key === "Escape") {
+                tutupModal();
+            }
+        });
+
+        // MENJALANKAN FUNGSI SAAT HALAMAN DIBUKA
+        ambilData();
+
+    </script>
+
+</body>
+</html>

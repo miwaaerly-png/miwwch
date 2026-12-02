@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kategori Alat</title>
+
+    <link href="./dist/output.css" rel="stylesheet">
+</head>
+
+<body class="m-0 font-sans text-gray-800">
+
+    <!-- HEADER -->
+    <header class="bg-pink-300 p-[18px] text-[22px] font-bold text-white">
+        Peminjaman Alat
+    </header>
+
+    <!-- LAYOUT -->
+    <div class="flex min-h-[calc(100vh-58px)] flex-col sm:flex-row">
+
+        <!-- SIDEBAR -->
+        <aside class="w-full shrink-0 border-r border-gray-300 bg-gray-100 sm:w-[200px]">
+            <nav>
+                <a href="alat.html"
+                   class="block p-4 text-gray-800 no-underline hover:bg-pink-100">
+                    ALAT
+                </a>
+
+                <a href="kategori_alat.html"
+                   class="block bg-pink-100 p-4 font-bold text-gray-800 no-underline">
+                    KATEGORI ALAT
+                </a>
+
+                <a href="Peminjaman.html"
+                   class="block p-4 text-gray-800 no-underline hover:bg-pink-100">
+                    PEMINJAMAN
+                </a>
+            </nav>
+        </aside>
+
+        <!-- KONTEN -->
+        <main class="min-w-0 flex-1 p-3 sm:p-6">
+
+            <h1 class="mb-5 text-[22px] font-bold sm:text-[28px]">
+                Kelola Kategori Alat
+            </h1>
+
+            <!-- TABEL -->
+            <div class="overflow-x-auto">
+                <table class="w-full border-collapse text-sm sm:text-base">
+
+                    <thead>
+                        <tr class="bg-pink-300 text-white">
+                            <th class="border border-gray-300 p-2 text-left">No</th>
+                            <th class="border border-gray-300 p-2 text-left">Nama Kategori</th>
+                            <th class="border border-gray-300 p-2 text-left">Deskripsi</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tabelKategori">
+                    </tbody>
+
+                </table>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        const data = [
+            ["Komputer & Jaringan", "Peralatan lab komputer, server, dan jaringan"],
+            ["Multimedia", "Peralatan fotografi, videografi, dan presentasi"],
+            ["Elektronika", "Komponen dan alat ukur kelistrikan"]
+        ];
+
+        function tampilkan() {
+            document.getElementById("tabelKategori").innerHTML =
+                data.map((x, i) => `
+                    <tr class="hover:bg-pink-50">
+                        <td class="border border-gray-300 bg-white p-2">${i + 1}</td>
+                        <td class="border border-gray-300 bg-white p-2">${x[0]}</td>
+                        <td class="border border-gray-300 bg-white p-2">${x[1]}</td>
+                    </tr>
+                `).join("");
+        }
+
+        tampilkan();
+    </script>
+
+</body>
+</html>
